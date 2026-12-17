@@ -416,20 +416,6 @@ if not df_bulan.empty:
 
     st.plotly_chart(fig, use_container_width=True)
 
-    tabel_tren = tren[
-        ["Bulan", "JUMLAH_CATATAN"]
-    ].rename(columns={
-        "JUMLAH_CATATAN": "Jumlah Catatan"
-    })
-
-    st.dataframe(
-        tabel_tren,
-        use_container_width=True,
-        hide_index=True
-    )
-
-    unduh_data(tabel_tren, "tren_bulanan")
-
 
 # =====================================================
 # 12. DISTRIBUSI MODEL DAN KATEGORI
