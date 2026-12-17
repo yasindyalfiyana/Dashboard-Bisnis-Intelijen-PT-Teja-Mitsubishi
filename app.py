@@ -652,10 +652,8 @@ if not df_tren_model.empty:
         df_tren_model["DIMENSI_2"].isin(top_model)
     ].copy()
 
-    plot_model["Bulan"] = plot_model["DIMENSI_1"]
-
     plot_model["Bulan"] = pd.to_datetime(
-        plot_model["Bulan"],
+        plot_model["DIMENSI_1"],
         format="%Y-%m",
         errors="coerce"
     )
@@ -685,13 +683,8 @@ if not df_tren_model.empty:
 
     st.plotly_chart(fig, use_container_width=True)
 
-    tampilkan_tabel(
-        df_tren_model.rename(columns={
-            "DIMENSI_1": "Bulan",
-            "DIMENSI_2": "Model Kendaraan"
-        }),
-        "Bulan"
-    )
+else:
+    st.info("Tidak ada catatan tren model kendaraan.")
 
 
 # =====================================================
@@ -752,14 +745,8 @@ if not df_tren_kategori.empty:
 
     st.plotly_chart(fig, use_container_width=True)
 
-    tampilkan_tabel(
-        df_tren_kategori.rename(columns={
-            "DIMENSI_1": "Bulan",
-            "DIMENSI_2": "Kategori Servis"
-        }),
-        "Bulan"
-    )
-
+else:
+    st.info("Tidak ada catatan tren kategori servis.")
 
 # =====================================================
 # 16. DISTRIBUSI PENAWARAN DAN STATUS
@@ -788,20 +775,29 @@ with col1:
             color_discrete_sequence=px.colors.qualitative.Set2
         )
 
+        fig.update_traces(
+            textposition="inside",
+            textinfo="percent"
+        )
+
         fig.update_layout(
-            paper_bgcolor="white"
+            paper_bgcolor="white",
+            height=350,
+            margin=dict(l=20, r=20, t=20, b=20),
+            showlegend=True,
+            legend=dict(
+                orientation="h",
+                yanchor="bottom",
+                y=-0.15,
+                xanchor="center",
+                x=0.5
+            )
         )
 
-        st.plotly_chart(fig, use_container_width=True)
-
-        tampilkan_tabel(
-            df_penawaran,
-            "Penawaran"
-        )
-
-        unduh_data(
-            buat_tabel(df_penawaran, "Penawaran"),
-            "distribusi_penawaran"
+        st.plotly_chart(
+            fig,
+            use_container_width=True,
+            config={"displayModeBar": False}
         )
 
     else:
@@ -824,20 +820,29 @@ with col2:
             color_discrete_sequence=px.colors.qualitative.Pastel
         )
 
+        fig.update_traces(
+            textposition="inside",
+            textinfo="percent"
+        )
+
         fig.update_layout(
-            paper_bgcolor="white"
+            paper_bgcolor="white",
+            height=350,
+            margin=dict(l=20, r=20, t=20, b=20),
+            showlegend=True,
+            legend=dict(
+                orientation="h",
+                yanchor="bottom",
+                y=-0.15,
+                xanchor="center",
+                x=0.5
+            )
         )
 
-        st.plotly_chart(fig, use_container_width=True)
-
-        tampilkan_tabel(
-            df_status,
-            "Status Tindak Lanjut"
-        )
-
-        unduh_data(
-            buat_tabel(df_status, "Status Tindak Lanjut"),
-            "distribusi_status"
+        st.plotly_chart(
+            fig,
+            use_container_width=True,
+            config={"displayModeBar": False}
         )
 
     else:
