@@ -434,10 +434,13 @@ with col1:
 
     if not df_model.empty:
 
-        model_plot = df_model.sort_values(
+        # Menampilkan seluruh model, bukan hanya 10 teratas
+        model_plot = df_model.copy()
+
+        model_plot = model_plot.sort_values(
             "JUMLAH_CATATAN",
-            ascending=False
-        ).head(10).copy()
+            ascending=True
+        )
 
         fig_model = px.bar(
             model_plot,
@@ -445,8 +448,8 @@ with col1:
             y="DIMENSI_1",
             orientation="h",
             text="JUMLAH_CATATAN",
-            color="JUMLAH_CATATAN",
-            color_continuous_scale="Blues",
+            color="DIMENSI_1",
+            color_discrete_sequence=px.colors.qualitative.Set3,
             labels={
                 "DIMENSI_1": "Model Kendaraan",
                 "JUMLAH_CATATAN": "Jumlah Catatan"
@@ -454,22 +457,17 @@ with col1:
         )
 
         fig_model.update_layout(
-            yaxis={"categoryorder": "total ascending"},
             plot_bgcolor="white",
             paper_bgcolor="white",
-            coloraxis_showscale=False
+            showlegend=False,
+            yaxis_title="Model Kendaraan",
+            xaxis_title="Jumlah Catatan",
+            height=max(450, len(model_plot) * 28)
         )
 
         st.plotly_chart(
             fig_model,
             use_container_width=True
-        )
-
-        tampilkan_tabel(df_model, "Model Kendaraan")
-
-        unduh_data(
-            buat_tabel(df_model, "Model Kendaraan"),
-            "distribusi_model"
         )
 
     else:
