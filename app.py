@@ -509,7 +509,7 @@ with col2:
         st.plotly_chart(
             fig_kategori,
             use_container_width=True
-      
+        )
     else:
         st.info("Tidak ada catatan kategori servis.")
 
