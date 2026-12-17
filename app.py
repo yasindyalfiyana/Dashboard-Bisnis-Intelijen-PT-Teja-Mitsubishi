@@ -511,15 +511,7 @@ with col2:
         st.plotly_chart(
             fig_kategori,
             use_container_width=True
-        )
-
-        tampilkan_tabel(df_kategori, "Kategori Servis")
-
-        unduh_data(
-            buat_tabel(df_kategori, "Kategori Servis"),
-            "distribusi_kategori"
-        )
-
+      
     else:
         st.info("Tidak ada catatan kategori servis.")
 
