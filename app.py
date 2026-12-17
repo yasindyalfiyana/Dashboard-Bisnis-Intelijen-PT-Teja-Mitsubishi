@@ -434,9 +434,62 @@ with col1:
 
     if not df_model.empty:
 
-        # Menampilkan seluruh model, bukan hanya 10 teratas
-        model_plot = df_model.copy()
+        # Menggabungkan data berdasarkan nama model
+        model_data = df_model.copy()
 
+        model_data["DIMENSI_1"] = (
+            model_data["DIMENSI_1"].astype(str).str.strip()
+        )
+
+        model_data = (
+            model_data.groupby("DIMENSI_1", as_index=False)["JUMLAH_CATATAN"]
+            .sum()
+        )
+
+        # Memisahkan data model kosong
+        model_kosong = model_data[
+            model_data["DIMENSI_1"] == "TIDAK ADA CATATAN UNIT"
+        ].copy()
+
+        model_valid = model_data[
+            model_data["DIMENSI_1"] != "TIDAK ADA CATATAN UNIT"
+        ].copy()
+
+        # Mengambil 10 model dengan jumlah catatan terbanyak
+        model_top10 = model_valid.nlargest(
+            10, "JUMLAH_CATATAN"
+        ).copy()
+
+        # Mengambil model selain 10 teratas
+        model_lain = model_valid[
+            ~model_valid["DIMENSI_1"].isin(model_top10["DIMENSI_1"])
+        ]
+
+        # Menggabungkan seluruh model lainnya
+        if not model_lain.empty:
+            jumlah_model_lain = model_lain["JUMLAH_CATATAN"].sum()
+
+            baris_lain = pd.DataFrame({
+                "DIMENSI_1": ["MODEL KENDARAAN LAIN"],
+                "JUMLAH_CATATAN": [jumlah_model_lain]
+            })
+
+            model_plot = pd.concat(
+                [model_top10, baris_lain],
+                ignore_index=True
+            )
+        else:
+            model_plot = model_top10.copy()
+
+        # Menambahkan data kosong secara terpisah
+        if not model_kosong.empty:
+            model_plot = pd.concat(
+                [model_plot, model_kosong],
+                ignore_index=True
+            )
+
+        # Mengurutkan dari jumlah terkecil ke terbesar
+        # agar jumlah terbesar tampil di bagian atas
         model_plot = model_plot.sort_values(
             "JUMLAH_CATATAN",
             ascending=True
@@ -448,12 +501,16 @@ with col1:
             y="DIMENSI_1",
             orientation="h",
             text="JUMLAH_CATATAN",
-            color="DIMENSI_1",
-            color_discrete_sequence=px.colors.qualitative.Set3,
+            color_discrete_sequence=["#287DB5"],
             labels={
                 "DIMENSI_1": "Model Kendaraan",
                 "JUMLAH_CATATAN": "Jumlah Catatan"
             }
+        )
+
+        fig_model.update_traces(
+            textposition="outside",
+            cliponaxis=False
         )
 
         fig_model.update_layout(
@@ -462,7 +519,8 @@ with col1:
             showlegend=False,
             yaxis_title="Model Kendaraan",
             xaxis_title="Jumlah Catatan",
-            height=max(450, len(model_plot) * 28)
+            height=500,
+            margin=dict(l=10, r=35, t=30, b=40)
         )
 
         st.plotly_chart(
@@ -510,6 +568,7 @@ with col2:
             fig_kategori,
             use_container_width=True
         )
+
     else:
         st.info("Tidak ada catatan kategori servis.")
 
