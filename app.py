@@ -821,21 +821,27 @@ with col2:
         )
 
         fig.update_traces(
-            textposition="inside",
-            textinfo="percent"
-        )
+    textposition="inside",
+    textinfo="percent",
+    domain=dict(
+        x=[0.20, 0.80],
+        y=[0.10, 0.90]
+    )
+)
 
-        fig.update_layout(
-            paper_bgcolor="white",
-            height=350,
-            margin=dict(l=20, r=20, t=20, b=20),
-            showlegend=True,
-            legend=dict(
-                orientation="h",
-                yanchor="bottom",
-                y=-0.15,
-                xanchor="center",
-                x=0.5
+fig.update_layout(
+    paper_bgcolor="white",
+    height=350,
+    margin=dict(l=10, r=10, t=10, b=20),
+    showlegend=True,
+    legend=dict(
+        orientation="h",
+        yanchor="bottom",
+        y=-0.15,
+        xanchor="center",
+        x=0.5
+    )
+)
             )
         )
 
