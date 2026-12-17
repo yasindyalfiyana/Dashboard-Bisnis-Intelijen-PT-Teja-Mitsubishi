@@ -10,7 +10,6 @@ from io import BytesIO
 
 st.set_page_config(
     page_title="Dashboard BI - PT Teja Berlian Mitsubishi",
-    page_icon="🚗",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -191,7 +190,7 @@ opsi_kategori = sorted(
 # 6. SIDEBAR FILTER
 # =====================================================
 
-st.sidebar.title("🚗 DASHBOARD BI")
+st.sidebar.title(" DASHBOARD BI")
 
 st.sidebar.markdown("---")
 
@@ -572,7 +571,8 @@ if not df_kombinasi.empty:
         color="JUMLAH_CATATAN",
         color_continuous_scale="Purples",
         labels={
-            "JUMLAH_CATATAN": "Jumlah Catatan"
+            "JUMLAH_CATATAN": "Jumlah Catatan",
+            "Kombinasi": "Model dan Kategori Servis"
         }
     )
 
@@ -588,12 +588,8 @@ if not df_kombinasi.empty:
         use_container_width=True
     )
 
-    tampilkan_tabel(
-        df_kombinasi.rename(
-            columns={"Kombinasi": "DIMENSI_1"}
-        ),
-        "Kombinasi Model dan Kategori"
-    )
+else:
+    st.info("Tidak ada catatan kombinasi model dan kategori.")
 
 
 # =====================================================
